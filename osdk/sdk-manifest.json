@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166Yem",
+  "ontologySha256": "1d6dd03ca1780861d75988a03f737808bff6d378c8b35e9ba50c27caa897e434",
+  "ontologyMetadataSha256": "e6cdd39e5308b9961a9606f53151d737edeb22000f8c2946f4302a029594bbb6",
+  "sdkTreeSha256": "f45f3235d2dc57d3db0ec5ab842a3e6f8e0a04d6ffe191c0de9e6c307681bf50",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5d8ade3fd8080ca38f36bef2b5c2abc8b0d3542dbc8275ff28c36030e8c094c4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "72a123d77c677f3b8601b8464d1eba93bd8173a7b836c799376670b2e34bf729"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8b07a33a20cdaeccdb1f4ccad346db66ef8bcc2444e2b8701ea3bc7d49909af3"
+    },
+    {
+      "path": "sdk/ontology/actions/assessWorkforceQuota.ts",
+      "sha256": "664d0de52228c97f9d896dc1b06f0a3d27c4c88ec7790f0126338ddb1a2258a2"
+    },
+    {
+      "path": "sdk/ontology/actions/citeStatutoryBasis.ts",
+      "sha256": "9ae49b88d5edc83c1e6bcc4a6eaf4a4c1ad5c486fef53c8ba7211087dec58f33"
+    },
+    {
+      "path": "sdk/ontology/actions/executeGovernorCheck.ts",
+      "sha256": "7eaae5433617d681f96b1403d3049ff61b22e7c684e15433ad67446aa70d5787"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditLedgerEntry.ts",
+      "sha256": "b6b8549f5761f18b30839bebae10578d9a6400cc1b0310f2cbbb986a08090657"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCommercialEntity.ts",
+      "sha256": "a1b4bd31d8824583744ac7cd000a3b59f229cda38ad5ee9dd2e87ec563a4f35c"
+    },
+    {
+      "path": "sdk/ontology/actions/submitTenderBid.ts",
+      "sha256": "9aa3064cce952f0f1212d70615d579cdfdb80a7a30c3521e1d228f6a1aa3344c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "48886d165ff86963dcb2918302d70c7a545a976c06b2e0c55839a35bc915ce3b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "715e1aa56f8e26baec99aef89f48f8d0c8a34efa7045c0bbd236c88736d4dd37"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "10fabc10d485f66a71bf5022ebe2be5cb7d7aaf5cef2a513515cccdb5e308650"
+    },
+    {
+      "path": "sdk/ontology/objects/CommercialRegistryEntry.ts",
+      "sha256": "b1e61af44e2940ce90f872fc668f6fec51ac3c0ae1f7454944030acca7928a98"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceGovernorCheck.ts",
+      "sha256": "d1d653c6972b5e7a0798dc88586d8145edbe75f49d3445136191e1b920796454"
+    },
+    {
+      "path": "sdk/ontology/objects/StatutoryBasisCitation.ts",
+      "sha256": "746eb2cb33d7c0dc40fa713d0bc20e12dcf5be5b887427d9def51543dfe0149f"
+    },
+    {
+      "path": "sdk/ontology/objects/TenderBidRecord.ts",
+      "sha256": "df8d4cffb459fb276fadfe6d5b843cd9713e7211a2eb7674bac645d574e6b36a"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkforceQuotaAssessment.ts",
+      "sha256": "fc21531e1bf5debe7f8fd7a2dced3043027c6888e431535b8760b052b1ab0dd7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
