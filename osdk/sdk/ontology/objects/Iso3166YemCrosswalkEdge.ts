@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommercialRegistryEntry } from './CommercialRegistryEntry.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Iso3166YemConceptNode } from './Iso3166YemConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,58 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TenderBidRecord {
+export namespace Iso3166YemCrosswalkEdge {
   export type PropertyKeys =
-    | 'bidAmountYer'
-    | 'bidDocumentationComplete'
-    | 'bidId'
-    | 'contractorClassificationCertificate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'professionalPracticeLicense'
-    | 'submissionTimestamp'
-    | 'tenderReference'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditLedgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly registryEntries: CommercialRegistryEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166YemConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BidAmountYer'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bidAmountYer: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BidDocumentationComplete'
+     *   display name: 'ConceptNodeId'
      */
-    readonly bidDocumentationComplete: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BidId'
-     */
-    readonly bidId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContractorClassificationCertificate'
-     */
-    readonly contractorClassificationCertificate: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace TenderBidRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ProfessionalPracticeLicense'
+     *   display name: 'MappingRelation'
      */
-    readonly professionalPracticeLicense: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TenderReference'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tenderReference: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace TenderBidRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TenderBidRecord, TenderBidRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166YemCrosswalkEdge, Iso3166YemCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TenderBidRecord.Props = keyof TenderBidRecord.Props,
-  > = $Osdk.Instance<TenderBidRecord, OPTIONS, K>;
+    K extends keyof Iso3166YemCrosswalkEdge.Props = keyof Iso3166YemCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166YemCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TenderBidRecord.Props = keyof TenderBidRecord.Props,
+    K extends keyof Iso3166YemCrosswalkEdge.Props = keyof Iso3166YemCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TenderBidRecord extends $ObjectTypeDefinition {
+export interface Iso3166YemCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TenderBidRecord';
-  primaryKeyApiName: 'bidId';
+  apiName: 'Iso3166YemCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TenderBidRecord.ObjectSet;
-    props: TenderBidRecord.Props;
-    linksType: TenderBidRecord.Links;
-    strictProps: TenderBidRecord.StrictProps;
-    requiredProps: 'bidId';
-    apiName: 'TenderBidRecord';
-    description: 'A bid submitted by a contractor or supplier to a Yemeni public-sector tender, tracked per Supreme Authority for Oversight of Tenders and Auctions requirements.';
-    displayName: 'Tender Bid Record';
+    objectSet: Iso3166YemCrosswalkEdge.ObjectSet;
+    props: Iso3166YemCrosswalkEdge.Props;
+    linksType: Iso3166YemCrosswalkEdge.Links;
+    strictProps: Iso3166YemCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166YemCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-YEM concepts to external registries.';
+    displayName: 'ISO3166-YEM Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,49 +160,42 @@ export interface TenderBidRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditLedgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      registryEntries: $ObjectMetadata.Link<CommercialRegistryEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166YemConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bidId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BidAmountYer'
+       *   display name: 'CanonicalTargetId'
        */
-      bidAmountYer: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BidDocumentationComplete'
+       *   display name: 'ConceptNodeId'
        */
-      bidDocumentationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BidId'
-       */
-      bidId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContractorClassificationCertificate'
-       */
-      contractorClassificationCertificate: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface TenderBidRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProfessionalPracticeLicense'
+       *   display name: 'MappingRelation'
        */
-      professionalPracticeLicense: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenderReference'
+       *   display name: 'RepositoryAnchorId'
        */
-      tenderReference: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface TenderBidRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TenderBidRecord';
+    rid: 'ri.Iso3166YemCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'bidId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TenderBidRecord = {
+export const Iso3166YemCrosswalkEdge = {
   type: 'object',
-  apiName: 'TenderBidRecord',
+  apiName: 'Iso3166YemCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bidId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TenderBidRecord',
+    rid: 'ri.Iso3166YemCrosswalkEdge',
   },
-} satisfies TenderBidRecord & { internalDoNotUseMetadata: { rid: string } } as TenderBidRecord;
+} satisfies Iso3166YemCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166YemCrosswalkEdge;

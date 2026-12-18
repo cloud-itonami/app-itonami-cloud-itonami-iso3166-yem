@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TenderBidRecord } from './TenderBidRecord.js';
-import type { WorkforceQuotaAssessment } from './WorkforceQuotaAssessment.js';
+import type { Iso3166YemConceptNode } from './Iso3166YemConceptNode.js';
+import type { Iso3166YemReceipt } from './Iso3166YemReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CommercialRegistryEntry {
+export namespace Iso3166YemSchemeEntry {
   export type PropertyKeys =
-    | 'bidId'
-    | 'companyType'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'merchantName'
-    | 'minimumCapitalYer'
-    | 'registrationDate'
-    | 'registrationDeadlineMet'
-    | 'registrationStatus'
-    | 'registryId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly quotaAssessments: WorkforceQuotaAssessment.ObjectSet;
-    readonly tenderBids: $SingleLinkAccessor<TenderBidRecord>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166YemConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166YemReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BidId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly bidId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompanyType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly companyType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +88,33 @@ export namespace CommercialRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'MerchantName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly merchantName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinimumCapitalYer'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly minimumCapitalYer: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RevisionLabel'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDeadlineMet'
+     *   display name: 'SchemeCode'
      */
-    readonly registrationDeadlineMet: $PropType['boolean'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationStatus'
+     *   display name: 'SchemeEntryId'
      */
-    readonly registrationStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RegistryId'
-     */
-    readonly registryId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -126,35 +130,35 @@ export namespace CommercialRegistryEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CommercialRegistryEntry, CommercialRegistryEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166YemSchemeEntry, Iso3166YemSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommercialRegistryEntry.Props = keyof CommercialRegistryEntry.Props,
-  > = $Osdk.Instance<CommercialRegistryEntry, OPTIONS, K>;
+    K extends keyof Iso3166YemSchemeEntry.Props = keyof Iso3166YemSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166YemSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommercialRegistryEntry.Props = keyof CommercialRegistryEntry.Props,
+    K extends keyof Iso3166YemSchemeEntry.Props = keyof Iso3166YemSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CommercialRegistryEntry extends $ObjectTypeDefinition {
+export interface Iso3166YemSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CommercialRegistryEntry';
-  primaryKeyApiName: 'registryId';
+  apiName: 'Iso3166YemSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CommercialRegistryEntry.ObjectSet;
-    props: CommercialRegistryEntry.Props;
-    linksType: CommercialRegistryEntry.Links;
-    strictProps: CommercialRegistryEntry.StrictProps;
-    requiredProps: 'registryId';
-    apiName: 'CommercialRegistryEntry';
-    description: 'A merchant or company registration record administered by the Ministry of Economy, Industry and Investment under Republican Decree-Law No. 33 of 1991.';
-    displayName: 'Commercial Registry Entry';
+    objectSet: Iso3166YemSchemeEntry.ObjectSet;
+    props: Iso3166YemSchemeEntry.Props;
+    linksType: Iso3166YemSchemeEntry.Links;
+    strictProps: Iso3166YemSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166YemSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-YEM).';
+    displayName: 'ISO3166-YEM Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +166,39 @@ export interface CommercialRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      quotaAssessments: $ObjectMetadata.Link<WorkforceQuotaAssessment, true>;
-      tenderBids: $ObjectMetadata.Link<TenderBidRecord, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166YemConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166YemReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'registryId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BidId'
+       *   display name: 'CanonicalParentScheme'
        */
-      bidId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompanyType'
+       *   display name: 'CanonicalTargetId'
        */
-      companyType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +226,33 @@ export interface CommercialRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MerchantName'
+       *   display name: 'OntologyVerificationState'
        */
-      merchantName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinimumCapitalYer'
+       *   display name: 'RepositoryAnchorId'
        */
-      minimumCapitalYer: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RevisionLabel'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDeadlineMet'
+       *   display name: 'SchemeCode'
        */
-      registrationDeadlineMet: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationStatus'
+       *   display name: 'SchemeEntryId'
        */
-      registrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RegistryId'
-       */
-      registryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +266,21 @@ export interface CommercialRegistryEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CommercialRegistryEntry';
+    rid: 'ri.Iso3166YemSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'registryId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CommercialRegistryEntry = {
+export const Iso3166YemSchemeEntry = {
   type: 'object',
-  apiName: 'CommercialRegistryEntry',
+  apiName: 'Iso3166YemSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'registryId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CommercialRegistryEntry',
+    rid: 'ri.Iso3166YemSchemeEntry',
   },
-} satisfies CommercialRegistryEntry & { internalDoNotUseMetadata: { rid: string } } as CommercialRegistryEntry;
+} satisfies Iso3166YemSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166YemSchemeEntry;
