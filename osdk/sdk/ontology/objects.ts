@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { CommercialRegistryEntry } from './objects/CommercialRegistryEntry.js';
-export { ComplianceGovernorCheck } from './objects/ComplianceGovernorCheck.js';
-export { StatutoryBasisCitation } from './objects/StatutoryBasisCitation.js';
-export { TenderBidRecord } from './objects/TenderBidRecord.js';
-export { WorkforceQuotaAssessment } from './objects/WorkforceQuotaAssessment.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166YemConceptNode } from './objects/Iso3166YemConceptNode.js';
+export { Iso3166YemCrosswalkEdge } from './objects/Iso3166YemCrosswalkEdge.js';
+export { Iso3166YemReceipt } from './objects/Iso3166YemReceipt.js';
+export { Iso3166YemSchemeEntry } from './objects/Iso3166YemSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

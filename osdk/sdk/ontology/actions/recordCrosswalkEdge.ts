@@ -8,31 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace citeStatutoryBasis {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amendmentDate: {
-      displayName: 'AmendmentDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    articleNumber: {
-      displayName: 'ArticleNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    checkId: {
-      displayName: 'CheckId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    citationId: {
-      displayName: 'CitationId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,17 +29,17 @@ export namespace citeStatutoryBasis {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    enactmentDate: {
-      displayName: 'EnactmentDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -65,14 +53,32 @@ export namespace citeStatutoryBasis {
       nullable: false;
       type: 'string';
     };
-    lawName: {
-      displayName: 'LawName';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sourceUrl: {
-      displayName: 'SourceUrl';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace citeStatutoryBasis {
   };
 
   /**
-   * Registers a new statutory citation linking a law or decree to a compliance determination.
+   * Record a verified crosswalk edge from ISO3166-YEM.
    */
   export interface Params {
-    readonly amendmentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly articleNumber: ActionParam.PrimitiveType<'string'>;
-
-    readonly checkId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly citationId: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly enactmentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lawName: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace citeStatutoryBasis {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new statutory citation linking a law or decree to a compliance determination.
+     * Record a verified crosswalk edge from ISO3166-YEM.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: citeStatutoryBasis.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<citeStatutoryBasis.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Registers a new statutory citation linking a law or decree to a compliance determination.
+ * Record a verified crosswalk edge from ISO3166-YEM.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [amendmentDate]
- * @param {ActionParam.PrimitiveType<"string">} articleNumber
- * @param {ActionParam.PrimitiveType<"string">} [checkId]
- * @param {ActionParam.PrimitiveType<"string">} citationId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [enactmentDate]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} lawName
- * @param {ActionParam.PrimitiveType<"string">} sourceUrl
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface citeStatutoryBasis extends ActionDefinition<citeStatutoryBasis.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'citeStatutoryBasis';
-    description: 'Registers a new statutory citation linking a law or decree to a compliance determination.';
-    displayName: 'Cite Statutory Basis';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-YEM.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      StatutoryBasisCitation: {
+      Iso3166YemCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: citeStatutoryBasis.ParamsDefinition;
-    rid: 'ri.action.cite-statutory-basis';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'cite-statutory-basis';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: citeStatutoryBasis.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'citeStatutoryBasis';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'cite-statutory-basis';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const citeStatutoryBasis: citeStatutoryBasis = {
-  apiName: 'citeStatutoryBasis',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'cite-statutory-basis',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

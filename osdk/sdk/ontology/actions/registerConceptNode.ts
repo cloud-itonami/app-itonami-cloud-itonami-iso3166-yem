@@ -8,19 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerCommercialEntity {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bidId: {
-      displayName: 'BidId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    companyType: {
-      displayName: 'CompanyType';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -47,40 +59,34 @@ export namespace registerCommercialEntity {
       nullable: false;
       type: 'string';
     };
-    merchantName: {
-      displayName: 'MerchantName';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    minimumCapitalYer: {
-      displayName: 'MinimumCapitalYer';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    registrationDate: {
-      displayName: 'RegistrationDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    registrationDeadlineMet: {
-      displayName: 'RegistrationDeadlineMet';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    registrationStatus: {
-      displayName: 'RegistrationStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    registryId: {
-      displayName: 'RegistryId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,12 +104,16 @@ export namespace registerCommercialEntity {
   };
 
   /**
-   * Registers a new merchant or company in the commercial registry and checks the 60-day deadline.
+   * Deterministically register a ISO3166-YEM concept node from the official codebook.
    */
   export interface Params {
-    readonly bidId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly companyType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,17 +123,15 @@ export namespace registerCommercialEntity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly merchantName: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly minimumCapitalYer?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationDeadlineMet: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationStatus?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly registryId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace registerCommercialEntity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new merchant or company in the commercial registry and checks the 60-day deadline.
+     * Deterministically register a ISO3166-YEM concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerCommercialEntity.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerCommercialEntity.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Registers a new merchant or company in the commercial registry and checks the 60-day deadline.
+ * Deterministically register a ISO3166-YEM concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bidId]
- * @param {ActionParam.PrimitiveType<"string">} [companyType]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} merchantName
- * @param {ActionParam.PrimitiveType<"double">} [minimumCapitalYer]
- * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
- * @param {ActionParam.PrimitiveType<"boolean">} registrationDeadlineMet
- * @param {ActionParam.PrimitiveType<"string">} [registrationStatus]
- * @param {ActionParam.PrimitiveType<"string">} registryId
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerCommercialEntity extends ActionDefinition<registerCommercialEntity.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerCommercialEntity';
-    description: 'Registers a new merchant or company in the commercial registry and checks the 60-day deadline.';
-    displayName: 'Register Commercial Entity';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-YEM concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CommercialRegistryEntry: {
+      Iso3166YemConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerCommercialEntity.ParamsDefinition;
-    rid: 'ri.action.register-commercial-entity';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-commercial-entity';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: registerCommercialEntity.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'registerCommercialEntity';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'register-commercial-entity';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerCommercialEntity: registerCommercialEntity = {
-  apiName: 'registerCommercialEntity',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'register-commercial-entity',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

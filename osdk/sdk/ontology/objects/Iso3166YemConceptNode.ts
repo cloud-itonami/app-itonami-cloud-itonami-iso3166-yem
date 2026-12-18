@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommercialRegistryEntry } from './CommercialRegistryEntry.js';
-import type { ComplianceGovernorCheck } from './ComplianceGovernorCheck.js';
+import type { Iso3166YemSchemeEntry } from './Iso3166YemSchemeEntry.js';
+import type { Iso3166YemCrosswalkEdge } from './Iso3166YemCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WorkforceQuotaAssessment {
+export namespace Iso3166YemConceptNode {
   export type PropertyKeys =
-    | 'assessmentId'
-    | 'assessmentTimestamp'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nonYemeniWorkforceCount'
-    | 'quotaExceeded'
-    | 'registryId'
-    | 'requiresForeignWorkerHiring'
-    | 'totalWorkforceCount'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'yemeniWorkforceCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly governorChecks: ComplianceGovernorCheck.ObjectSet;
-    readonly registryEntry: $SingleLinkAccessor<CommercialRegistryEntry>;
+    readonly crosswalkEdges: Iso3166YemCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166YemSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,33 +91,33 @@ export namespace WorkforceQuotaAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'NonYemeniWorkforceCount'
+     *   display name: 'HierarchyDepth'
      */
-    readonly nonYemeniWorkforceCount: $PropType['integer'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuotaExceeded'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly quotaExceeded: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly registryId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresForeignWorkerHiring'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresForeignWorkerHiring: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWorkforceCount'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalWorkforceCount: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,44 +130,38 @@ export namespace WorkforceQuotaAssessment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YemeniWorkforceCount'
-     */
-    readonly yemeniWorkforceCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WorkforceQuotaAssessment, WorkforceQuotaAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166YemConceptNode, Iso3166YemConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkforceQuotaAssessment.Props = keyof WorkforceQuotaAssessment.Props,
-  > = $Osdk.Instance<WorkforceQuotaAssessment, OPTIONS, K>;
+    K extends keyof Iso3166YemConceptNode.Props = keyof Iso3166YemConceptNode.Props,
+  > = $Osdk.Instance<Iso3166YemConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkforceQuotaAssessment.Props = keyof WorkforceQuotaAssessment.Props,
+    K extends keyof Iso3166YemConceptNode.Props = keyof Iso3166YemConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WorkforceQuotaAssessment extends $ObjectTypeDefinition {
+export interface Iso3166YemConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WorkforceQuotaAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Iso3166YemConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WorkforceQuotaAssessment.ObjectSet;
-    props: WorkforceQuotaAssessment.Props;
-    linksType: WorkforceQuotaAssessment.Links;
-    strictProps: WorkforceQuotaAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'WorkforceQuotaAssessment';
-    description: 'An assessment of non-Yemeni workforce quota compliance for a market-entry entity, flagging quota-exceeded conditions.';
-    displayName: 'Workforce Quota Assessment';
+    objectSet: Iso3166YemConceptNode.ObjectSet;
+    props: Iso3166YemConceptNode.Props;
+    linksType: Iso3166YemConceptNode.Links;
+    strictProps: Iso3166YemConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166YemConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-YEM Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +169,43 @@ export interface WorkforceQuotaAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorChecks: $ObjectMetadata.Link<ComplianceGovernorCheck, true>;
-      registryEntry: $ObjectMetadata.Link<CommercialRegistryEntry, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166YemCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166YemSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalLabel'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,33 +233,33 @@ export interface WorkforceQuotaAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NonYemeniWorkforceCount'
+       *   display name: 'HierarchyDepth'
        */
-      nonYemeniWorkforceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuotaExceeded'
+       *   display name: 'OntologyVerificationState'
        */
-      quotaExceeded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryId'
+       *   display name: 'ParentConceptCode'
        */
-      registryId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresForeignWorkerHiring'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresForeignWorkerHiring: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWorkforceCount'
+       *   display name: 'SchemeEntryId'
        */
-      totalWorkforceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,28 +272,22 @@ export interface WorkforceQuotaAssessment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YemeniWorkforceCount'
-       */
-      yemeniWorkforceCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
-    rid: 'ri.WorkforceQuotaAssessment';
+    rid: 'ri.Iso3166YemConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WorkforceQuotaAssessment = {
+export const Iso3166YemConceptNode = {
   type: 'object',
-  apiName: 'WorkforceQuotaAssessment',
+  apiName: 'Iso3166YemConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WorkforceQuotaAssessment',
+    rid: 'ri.Iso3166YemConceptNode',
   },
-} satisfies WorkforceQuotaAssessment & { internalDoNotUseMetadata: { rid: string } } as WorkforceQuotaAssessment;
+} satisfies Iso3166YemConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166YemConceptNode;
